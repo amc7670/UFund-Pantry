@@ -1,0 +1,18 @@
+<div *ngIf="need">
+  <h2>{{need.name}} Details</h2>
+  <div><span>Id: </span> {{need.id}}</div>
+  <div>
+    <label for="need-name"> Need name: </label>
+    <input id="need-name" [(ngModel)]="need.name" placeholder="name">
+    </div> <div>
+    <label for="need-cost"> Need cost: </label>
+    <input id="need-cost" [(ngModel)]="need.cost" placeholder="cost">
+  </div> <div>
+  <label for="need-quantity"> Need quantity: </label>
+  <input id="need-quantity" [(ngModel)]="need.quantity" placeholder="quantity">
+</div><div>
+  <label for="need-type"> Need type: </label>
+  <input id="need-type" [(ngModel)]="need.type" placeholder="type">
+</div>
+  <button (click)="save()">Save</button>  
+</div>

@@ -1,0 +1,25 @@
+<div class="flex-container">
+<div class="flex-child basket">
+<h3>Basket</h3>
+<ul class = "needs">
+    <li *ngFor="let item of basket">
+        <span class = "id"> {{item.name}} </span>
+        <!-- <span class = "name"> {{getNeed(item)}}</span> -->
+        <button type="button" class="delete" title="delete need"
+        (click)="removeFromBasket(item)">x</button>
+    </li>
+</ul>
+<button type="button" (click)="checkout()">Checkout</button>
+</div>
+
+<div class="flex-child prevBasket">
+<h3>Previous Basket</h3>
+<ul class = "previous basket">
+    <li *ngFor="let prevName of prevBasket">
+            <span class = "prevName"> {{prevName}} </span>
+    </li>
+</ul>
+</div>
+</div>
+
+<button (click)="backToNeeds()" style="position:absolute;top:0;right: 5%;">Back</button>

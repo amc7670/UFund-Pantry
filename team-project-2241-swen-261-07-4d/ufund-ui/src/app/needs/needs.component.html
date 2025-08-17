@@ -1,0 +1,35 @@
+<h2>Needs</h2>
+<div id="search-component">
+    <label for="search-box"> Need Search: </label>
+    <input #searchBox id="search-box" (input)="search(searchBox.value)" />
+    <button (click)="clearSearch()">Clear</button>
+
+</div>
+<ul class = "needs">
+  <li *ngFor="let need of needs">
+    <button [class.selected] = "need === selectedNeed" type = "button" (click)="onSelect(need)" [disabled]="!user.isAdmin()">
+      <span class = "name"> {{need.name}}</span>
+    </button>
+    <button type="button" class="delete" title="delete need"
+            (click)="delete(need)" *ngIf="user.isAdmin()">x</button>
+    <button type="button" class="add" title="add to basket"
+            (click) = "addToBasket(need)" *ngIf="!user.isAdmin()">+</button>
+    </li>
+  </ul>
+<div id="add" *ngIf="user.isAdmin()">
+  <button (click)="add()"> Add Need</button>
+</div>
+
+<ng-container *ngIf="this.selectedNeed !== null" >
+  <app-need-info [need]="this.selectedNeed"></app-need-info>
+</ng-container>
+
+<div id="basket" style="position: absolute; top:0; right: 10%;">
+  <button (click)="basket()" *ngIf="!user.isAdmin()">View Basket</button>
+</div>
+
+<div id="logout" style="position:absolute;top:0;right: 5%;">
+  <button (click)="logout()">Logout</button>
+</div>
+
+

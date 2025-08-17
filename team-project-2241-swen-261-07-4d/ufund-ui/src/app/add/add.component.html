@@ -1,0 +1,23 @@
+<h3>Add Need</h3>
+<div>
+  <div>
+    <label for="new-name">name: </label>
+    <input id="new-name" #needName />
+  </div>
+  <div>
+    <label for="new-cost">cost: </label>
+    <input type="number" id="new-cost" #needCost />
+  </div>
+  <div>
+    <label for="new-quantity">quantity: </label>
+    <input type="number" id="new-quantity" #needQuantity />
+  </div>
+  <div>
+    <label for="new-type">type: </label>
+    <input id="new-type" #needType />
+  </div>
+    <button type="button" (click)="add(needName.value, needCost.valueAsNumber, needQuantity.valueAsNumber, needType.value)">
+      Add need
+    </button>
+  </div>
+
